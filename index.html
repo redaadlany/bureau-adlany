@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bureau Adlany</title><link rel="stylesheet" href="style.css"></head>
+<body style="margin:0;background:#bfe0f7">
+<div class="bo3">
+<h1>Bureau Adlany</h1>
+<div class="bo3-wrap"><div class="bo3-stage" id="stage"></div>
+<div class="bo3-side"><h2 id="sn">Click a character</h2><p id="sr">Role and status show here.</p><p id="ss"></p></div></div>
+<div class="bo3-panel"><input id="task" value="Make a poster" placeholder="New task..."><select id="who">
+<option value="des">Designer</option><option value="res">Researcher</option><option value="tra">Trader</option><option value="dev">Developer</option><option value="wri">Writer</option></select>
+<button id="go" type="button">Send to secretary</button><span id="log">Drag to rotate, scroll to zoom, click a character.</span></div></div>
+<script type="module">
+import { init } from './office3d.js';
+const $ = id => document.getElementById(id);
+let api;
+try {
+  api = init($('stage'), {
+    select: a => { $('sn').textContent = a.name; $('sr').textContent = a.role; $('ss').innerHTML = '<b>Status:</b> ' + a.st; },
+    log: t => { $('log').textContent = t; }
+  });
+} catch (e) { $('stage').textContent = '3D could not start (WebGL needed).'; }
+$('go').onclick = () => api && api.give($('who').value, $('task').value);
+</script></body></html>
