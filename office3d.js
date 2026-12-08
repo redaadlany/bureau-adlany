@@ -5,7 +5,7 @@ const AG = [
   { id: 'sec', name: 'Secretary', role: 'Hands out tasks to the right agent.', color: 0xf3efe9, home: [0, 0], kind: 'ghost', desk: [0.6, -4.3] },
   { id: 'des', name: 'Designer', role: 'Posters, logos, visuals.', color: 0xf0a85a, home: [0, 0], kind: 'leaf', desk: [-4.6, -2.4] },
   { id: 'res', name: 'Researcher', role: 'Finds info and keeps sources.', color: 0xb9663f, home: [0, 0], kind: 'egg', desk: [-4.6, 2.0] },
-  { id: 'tra', name: 'Trader', role: 'Markets, backtests, ideas.', color: 0x1f3fd0, home: [0, 0], kind: 'tuft', desk: [0.8, 4.3] },
+  { id: 'tra', name: 'RRR', role: 'Markets, backtests, ideas.', color: 0x1f3fd0, home: [0, 0], kind: 'tuft', desk: [0.8, 4.3] },
   { id: 'dev', name: 'Developer', role: 'Code, sites, automations.', color: 0x9db89a, home: [0, 0], kind: 'tall', desk: [4.8, 2.2] },
   { id: 'wri', name: 'Writer', role: 'Emails and texts.', color: 0xa9c4a2, home: [0, 0], kind: 'bunny', desk: [5.0, -2.0] },
 ];
