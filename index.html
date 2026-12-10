@@ -1,23 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bureau Adlany</title><link rel="stylesheet" href="style.css"></head>
-<body style="margin:0;background:#bfe0f7">
-<div class="bo3">
-<h1>Bureau Adlany</h1>
-<div class="bo3-wrap"><div class="bo3-stage" id="stage"></div>
-<div class="bo3-side"><h2 id="sn">Click a character</h2><p id="sr">Role and status show here.</p><p id="ss"></p></div></div>
-<div class="bo3-panel"><input id="task" value="Make a poster" placeholder="New task..."><select id="who">
-<option value="des">Designer</option><option value="res">Researcher</option><option value="tra">Redha</option><option value="dev">Developer</option><option value="wri">Writer</option></select>
-<button id="go" type="button">Send to secretary</button><span id="log">Drag to rotate, scroll to zoom, click a character.</span></div></div>
-<script type="module">
-import { init } from './office3d.js';
-const $ = id => document.getElementById(id);
-let api;
-try {
-  api = init($('stage'), {
-    select: a => { $('sn').textContent = a.name; $('sr').textContent = a.role; $('ss').innerHTML = '<b>Status:</b> ' + a.st; },
-    log: t => { $('log').textContent = t; }
-  });
-} catch (e) { $('stage').textContent = '3D could not start (WebGL needed).'; }
-$('go').onclick = () => api && api.give($('who').value, $('task').value);
-</script></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Adlany's HQ · Bureau Adlany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{ "imports": { "three": "./three.js" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+
+<header class="brand">
+  <div class="bar"></div>
+  <div>
+    <h1>ADLANY'S HQ</h1>
+    <p id="sub">7 AGENTS · 1 BUREAU</p>
+  </div>
+</header>
+
+<nav class="cam" aria-label="Camera">
+  <button type="button" data-cam="in" title="Zoom in">+</button>
+  <button type="button" data-cam="out" title="Zoom out">−</button>
+  <button type="button" data-cam="up" title="Voir d'en haut">▲</button>
+  <button type="button" data-cam="down" title="Voir d'en bas">▼</button>
+  <button type="button" data-cam="left" title="Tourner à gauche">◀</button>
+  <button type="button" data-cam="right" title="Tourner à droite">▶</button>
+  <button type="button" data-cam="reset" title="Vue générale">⟲</button>
+  <span>Camera</span>
+</nav>
+
+<aside class="dm" id="dm" hidden>
+  <button class="x" id="dmClose" type="button" aria-label="Fermer">×</button>
+  <div class="dmHead">
+    <img id="dmImg" alt="">
+    <div>
+      <div class="kicker">MESSAGE DIRECT · <span id="dmDesk">B1</span></div>
+      <h2 id="dmName">Designer</h2>
+      <div class="st"><span class="dot" id="dmDot"></span><span id="dmStatus">dispo</span></div>
+    </div>
+  </div>
+  <p class="role" id="dmRole"></p>
+  <div class="thread" id="dmThread"></div>
+  <form class="dmForm" id="dmForm" autocomplete="off">
+    <input id="dmInput" placeholder="Kteb lih…">
+    <button type="submit">Send</button>
+  </form>
+</aside>
+
+<form class="taskbar" id="taskForm" autocomplete="off">
+  <img src="assets/avatars/sec.jpg" alt="">
+  <input id="taskInput" placeholder="Kteb task l Secretary…">
+  <button type="submit">Send</button>
+</form>
+
+<div class="note" id="note">Agents simulés · l'IA mazal ma mrbouta</div>
+
+<div class="loading" id="loading"><div class="spin"></div><p>Kanwjjed l bureau…</p></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

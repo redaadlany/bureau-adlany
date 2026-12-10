@@ -1,5 +1,5 @@
 // @ts-nocheck
-import * as THREE from './three.js';
+import * as THREE from '../three.js';
 
 const AG = [
   { id: 'sec', name: 'Secretary', role: 'Hands out tasks to the right agent.', color: 0xf3efe9, home: [0, 0], kind: 'ghost', desk: [0.6, -4.3] },

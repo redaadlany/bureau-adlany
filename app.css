@@ -1,0 +1,67 @@
+:root{--g:#1f4a3a;--g2:#2c6450;--ink:#1d2520;--mut:#78807a;--line:rgba(31,74,58,.22);--ok:#2f9a6a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#e7e6e2;font-family:Montserrat,system-ui,sans-serif;color:var(--ink)}
+button{font-family:inherit}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;cursor:grab;touch-action:none}
+#stage canvas:active{cursor:grabbing}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;background:var(--g);color:#fff;border:1px solid var(--g);border-radius:20px;padding:3px 11px 3px 3px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:auto;cursor:pointer;will-change:transform;transition:background .2s,color .2s}
+.tag img{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#eee}
+.tag .ini{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;font-size:10px}
+.tag:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--g)}
+.tag.empty{background:rgba(255,255,255,.9);color:var(--g);padding:4px 11px;cursor:default}
+.tag.empty:after{border-top-color:rgba(255,255,255,.9)}
+.tag.sel{background:#fff;color:var(--g);outline:2px solid var(--g)}
+.tag.sel:after{border-top-color:#fff}
+.tag.work .wd{display:inline-block}
+.tag .wd{display:none;width:7px;height:7px;border-radius:50%;background:#9be7b6;animation:blink 1s infinite}
+.tag.sel .wd{background:var(--ok)}
+.bubble{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.08);pointer-events:none;transition:opacity .3s}
+@keyframes blink{50%{opacity:.25}}
+.brand{position:fixed;left:22px;top:18px;display:flex;gap:12px;align-items:stretch;pointer-events:none}
+.brand .bar{width:6px;border-radius:3px;background:var(--g)}
+.brand h1{margin:0;font-size:26px;font-weight:800;color:var(--g);line-height:1.1}
+.brand p{margin:4px 0 0;font-size:11px;font-weight:600;letter-spacing:.14em;color:#3c4a42}
+.cam{position:fixed;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.95);border:1px solid var(--g);border-radius:26px;padding:6px 4px}
+.cam button{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--g);font-size:18px;font-weight:700;cursor:pointer;line-height:1}
+.cam button:hover{background:rgba(31,74,58,.09)}
+.cam button:active{transform:scale(.94)}
+.cam span{font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--g);text-transform:uppercase;padding:2px 0 4px}
+.dm{position:fixed;right:20px;top:20px;bottom:100px;width:340px;display:flex;flex-direction:column;background:rgba(255,255,255,.97);border:1px solid var(--g);border-radius:20px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.1)}
+.dm[hidden]{display:none}
+.dm .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:24px;color:var(--mut);cursor:pointer}
+.dmHead{display:flex;gap:12px;align-items:center}
+.dmHead img{width:64px;height:64px;border-radius:16px;object-fit:cover;background:#eee}
+.kicker{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--mut)}
+.dm h2{margin:2px 0;font-size:22px;font-weight:800;color:var(--g)}
+.st{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ok)}
+.st.busy{color:#b7791f}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.st.busy .dot{background:#d69e2e;animation:blink 1s infinite}
+.role{margin:10px 0 8px;font-size:12px;line-height:1.5;color:#4a554e}
+.thread{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 2px;border-top:1px solid var(--line)}
+.msg{max-width:85%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.45;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:#f1f0eb;border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:none;color:var(--mut);font-size:11px;font-weight:600;padding:2px}
+.msg small{display:block;opacity:.6;font-size:10px;margin-top:3px}
+.dmForm{display:flex;gap:6px;margin-top:8px;border:1px solid var(--line);border-radius:24px;padding:4px 4px 4px 14px}
+.dmForm input,.taskbar input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 14px Montserrat,sans-serif;color:var(--ink)}
+.dmForm button,.taskbar button{background:var(--g);color:#fff;border:0;border-radius:20px;padding:9px 18px;font-weight:700;font-size:13px;cursor:pointer}
+.dmForm button:hover,.taskbar button:hover{background:var(--g2)}
+.taskbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(660px,calc(100vw - 40px));display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--g);border-radius:30px;padding:5px 5px 5px 6px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.taskbar img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.note{position:fixed;right:22px;bottom:30px;font-size:11px;font-weight:600;color:var(--mut)}
+.loading{position:fixed;inset:0;background:#e7e6e2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--g);font-weight:700;transition:opacity .5s;z-index:9}
+.loading.done{opacity:0;pointer-events:none}
+.spin{width:34px;height:34px;border:3px solid rgba(31,74,58,.2);border-top-color:var(--g);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:760px){
+  .brand h1{font-size:19px}.brand p{display:none}
+  .cam{top:auto;bottom:90px;transform:none;left:12px;flex-direction:row;flex-wrap:wrap;width:170px;justify-content:center}
+  .cam span{display:none}
+  .dm{left:10px;right:10px;width:auto;top:auto;bottom:84px;height:58vh}
+  .taskbar{bottom:12px}
+  .note{display:none}
+}
